@@ -1,0 +1,312 @@
+// Helpers - Responsive Display Utilities
+
+// Display utilities for responsive design
+.d-none {
+  display: none !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+.d-inline {
+  display: inline !important;
+}
+
+.d-inline-block {
+  display: inline-block !important;
+}
+
+.d-flex {
+  display: flex !important;
+}
+
+.d-grid {
+  display: grid !important;
+}
+
+// Responsive display classes
+@include mq('xs') {
+  .d-xs-none {
+    display: none !important;
+  }
+  
+  .d-xs-block {
+    display: block !important;
+  }
+  
+  .d-xs-flex {
+    display: flex !important;
+  }
+  
+  .d-xs-inline {
+    display: inline !important;
+  }
+}
+
+@include mq('sm') {
+  .d-sm-none {
+    display: none !important;
+  }
+  
+  .d-sm-block {
+    display: block !important;
+  }
+  
+  .d-sm-flex {
+    display: flex !important;
+  }
+  
+  .d-sm-inline {
+    display: inline !important;
+  }
+}
+
+@include mq('md') {
+  .d-md-none {
+    display: none !important;
+  }
+  
+  .d-md-block {
+    display: block !important;
+  }
+  
+  .d-md-flex {
+    display: flex !important;
+  }
+  
+  .d-md-inline {
+    display: inline !important;
+  }
+}
+
+@include mq('lg') {
+  .d-lg-none {
+    display: none !important;
+  }
+  
+  .d-lg-block {
+    display: block !important;
+  }
+  
+  .d-lg-flex {
+    display: flex !important;
+  }
+  
+  .d-lg-inline {
+    display: inline !important;
+  }
+}
+
+@include mq('xl') {
+  .d-xl-none {
+    display: none !important;
+  }
+  
+  .d-xl-block {
+    display: block !important;
+  }
+  
+  .d-xl-flex {
+    display: flex !important;
+  }
+  
+  .d-xl-inline {
+    display: inline !important;
+  }
+}
+
+// Flex direction
+.flex-row {
+  flex-direction: row !important;
+}
+
+.flex-column {
+  flex-direction: column !important;
+}
+
+@include mq('md') {
+  .flex-md-row {
+    flex-direction: row !important;
+  }
+  
+  .flex-md-column {
+    flex-direction: column !important;
+  }
+}
+
+@include mq('lg') {
+  .flex-lg-row {
+    flex-direction: row !important;
+  }
+  
+  .flex-lg-column {
+    flex-direction: column !important;
+  }
+}
+
+// Justify content
+.justify-between {
+  justify-content: space-between !important;
+}
+
+.justify-center {
+  justify-content: center !important;
+}
+
+.justify-start {
+  justify-content: flex-start !important;
+}
+
+.justify-end {
+  justify-content: flex-end !important;
+}
+
+// Align items
+.items-center {
+  align-items: center !important;
+}
+
+.items-start {
+  align-items: flex-start !important;
+}
+
+.items-end {
+  align-items: flex-end !important;
+}
+
+.items-stretch {
+  align-items: stretch !important;
+}
+
+// Padding utilities for mobile
+.p-responsive {
+  padding: 8px;
+
+  @include mq('sm') {
+    padding: 10px;
+  }
+
+  @include mq('md') {
+    padding: 12px;
+  }
+
+  @include mq('lg') {
+    padding: 16px;
+  }
+}
+
+// Margin utilities for mobile
+.m-responsive {
+  margin: 8px;
+
+  @include mq('sm') {
+    margin: 10px;
+  }
+
+  @include mq('md') {
+    margin: 12px;
+  }
+
+  @include mq('lg') {
+    margin: 16px;
+  }
+}
+
+// Gap utilities
+.gap-sm {
+  gap: 4px;
+
+  @include mq('md') {
+    gap: 6px;
+  }
+}
+
+.gap-md {
+  gap: 8px;
+
+  @include mq('md') {
+    gap: 12px;
+  }
+}
+
+.gap-lg {
+  gap: 12px;
+
+  @include mq('md') {
+    gap: 16px;
+  }
+}
+
+.gap-xl {
+  gap: 16px;
+
+  @include mq('md') {
+    gap: 20px;
+  }
+}
+
+// Text sizing for responsive
+.text-responsive {
+  font-size: 12px;
+
+  @include mq('sm') {
+    font-size: 13px;
+  }
+
+  @include mq('md') {
+    font-size: 14px;
+  }
+
+  @include mq('lg') {
+    font-size: 16px;
+  }
+}
+
+// Responsive flex wrap
+.flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+.flex-nowrap {
+  flex-wrap: nowrap !important;
+}
+
+@include mq('md') {
+  .flex-md-wrap {
+    flex-wrap: wrap !important;
+  }
+  
+  .flex-md-nowrap {
+    flex-wrap: nowrap !important;
+  }
+}
+
+// Hide and show utilities
+.hide-on-mobile {
+  @include mq('lg', 'max') {
+    display: none !important;
+  }
+}
+
+.show-on-mobile {
+  @include mq('lg') {
+    display: none !important;
+  }
+}
+
+.hide-on-tablet {
+  @include mq('md', 'max') {
+    display: none !important;
+  }
+
+  @include mq('lg') {
+    display: block !important;
+  }
+}
+
+.show-on-tablet {
+  @include mq('lg') {
+    display: none !important;
+  }
+}

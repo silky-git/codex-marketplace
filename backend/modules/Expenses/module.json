@@ -1,0 +1,27 @@
+{
+    "alias": "expenses",
+    "icon": "fa fa-address-card",
+    "version": "2.0.3",
+    "category": "hr",
+    "active": 1,
+    "providers": [
+        "Modules\\Expenses\\Providers\\ViewComposer",
+        "Modules\\Expenses\\Providers\\Event",
+        "Modules\\Expenses\\Providers\\Main"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "reports": [],
+    "widgets": [
+        "Modules\\Expenses\\Widgets\\PendingExpenses",
+        "Modules\\Expenses\\Widgets\\ApprovedExpenses",
+        "Modules\\Expenses\\Widgets\\OutstandingExpenses",
+        "Modules\\Expenses\\Widgets\\ExpensesAmounts",
+        "Modules\\Expenses\\Widgets\\ExpensesInsights"
+    ],
+    "settings": [],
+    "extra-modules": {
+        "employees": "required"
+    }
+}

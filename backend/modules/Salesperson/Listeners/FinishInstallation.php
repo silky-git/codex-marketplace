@@ -1,0 +1,38 @@
+<?php
+
+namespace Modules\Salesperson\Listeners;
+
+use App\Events\Module\Installed as Event;
+use App\Traits\Permissions;
+use Artisan;
+
+class FinishInstallation
+{
+    use Permissions;
+
+    public $alias = 'salesperson';
+
+    /**
+     * Handle the event.
+     *
+     * @param  Event $event
+     *
+     * @return void
+     */
+    public function handle(Event $event)
+    {
+        if ($event->alias != 'salesperson') {
+            return;
+        }
+
+        $this->updatePermissions();
+    }
+
+    protected function updatePermissions()
+    {
+        // c=create, r=read, u=update, d=delete
+        $this->attachPermissionsToAdminRoles([
+            $this->alias . '-settings' => 'r,u',
+        ]);
+    }
+}

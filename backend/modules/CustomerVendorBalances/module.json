@@ -1,0 +1,20 @@
+{
+    "alias": "customer-vendor-balances",
+    "icon": "fa fa-cog",
+    "version": "2.0.0",
+    "category": "report",
+    "active": 1,
+    "providers": [
+        "Modules\\CustomerVendorBalances\\Providers\\Main",
+        "Modules\\CustomerVendorBalances\\Providers\\Event"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "reports": [
+        "Modules\\CustomerVendorBalances\\Reports\\CustomerBalances",
+        "Modules\\CustomerVendorBalances\\Reports\\VendorBalances"
+    ],
+    "widgets": [],
+    "settings": []
+}

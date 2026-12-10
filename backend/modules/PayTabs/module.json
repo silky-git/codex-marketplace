@@ -1,0 +1,19 @@
+{
+    "alias": "pay-tabs",
+    "icon": "fa fa-cog",
+    "version": "1.0.0",
+    "active": 1,
+    "providers": [
+        "Modules\\PayTabs\\Providers\\Event",
+        "Modules\\PayTabs\\Providers\\Main"
+    ],
+    "aliases": {},
+    "files": [
+        "Services/PayPage.php"
+    ],
+    "requires": [],
+    "reports": [],
+    "widgets": [],
+    "settings": [],
+    "extra-modules": {}
+}

@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: acc-db-migrate
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-delete-policy": hook-succeeded
+spec:
+  activeDeadlineSeconds: 60
+  template:
+    spec:
+      imagePullSecrets:
+        - name: wercker
+      restartPolicy: Never
+      containers:
+        - name: acc-db-migrate
+          envFrom:
+            - configMapRef:
+                name: accounting-config
+            - secretRef:
+                name: accounting-secret
+          image: ${DOCKER_REGISTRY}/${DOCKER_REPO}:${WERCKER_GIT_COMMIT}
+          command:
+            - php
+            - artisan
+            - migrate
+            - --force

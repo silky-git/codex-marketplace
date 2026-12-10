@@ -1,0 +1,13 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/**
+ * 'super admin' middleware and '$ALIAS$' prefix applied to all routes (including names)
+ *
+ * @see \App\Providers\Route::register
+ */
+
+Route::superAdmin('$ALIAS$', function () {
+    Route::get('/', 'Main@index');
+});

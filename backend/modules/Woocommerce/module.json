@@ -1,0 +1,22 @@
+{
+    "alias": "woocommerce",
+    "version": "3.0.4",
+    "category": "ecommerce",
+    "active": 1,
+    "providers": [
+        "Modules\\Woocommerce\\Providers\\Event",
+        "Modules\\Woocommerce\\Providers\\Main",
+        "Modules\\Woocommerce\\Providers\\Observer"
+    ],
+    "aliases": {},
+    "files": [
+        "Utilities/helpers.php"
+    ],
+    "requires": [],
+    "reports": [],
+    "widgets": [],
+    "settings": [],
+    "extra-modules": {
+        "inventory": "suggested"
+    }
+}

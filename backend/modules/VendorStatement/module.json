@@ -1,0 +1,17 @@
+{
+    "alias": "vendor-statement",
+    "icon": "fa fa-cog",
+    "version": "2.0.1",
+    "active": 1,
+    "providers": [
+        "Modules\\VendorStatement\\Providers\\Event",
+        "Modules\\VendorStatement\\Providers\\Main"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "reports": [],
+    "widgets": [],
+    "settings": [],
+    "extra-modules": {}
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html {{ HTML_ATTRS }}>
+    <head {{ HEAD_ATTRS }}>
+        {{ HEAD }}
+
+        <!-- Inject env.js before Nuxt scripts -->
+        <script src="/env.js"></script>
+
+        <!-- Matomo -->
+        <script>
+            var _paq = (window._paq = window._paq || []);
+            /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function() {
+                var u = '//matomo.silky.systems/';
+                _paq.push(['setTrackerUrl', u + 'matomo.php']);
+                _paq.push(['setSiteId', '6']);
+                var d = document,
+                    g = d.createElement('script'),
+                    s = d.getElementsByTagName('script')[0];
+                g.async = true;
+                g.src = u + 'matomo.js';
+                s.parentNode.insertBefore(g, s);
+            })();
+        </script>
+        <!-- End Matomo Code -->
+
+        <link rel="stylesheet" href="/richtexteditor/rte_theme_default.css" />
+        <script src="/richtexteditor/rte.js"></script>
+        <script src="/richtexteditor/plugins/all_plugins.js"></script>
+    </head>
+    <body {{ BODY_ATTRS }}>
+        {{ APP }}
+    </body>
+</html>

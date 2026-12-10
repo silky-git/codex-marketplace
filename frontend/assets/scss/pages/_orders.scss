@@ -1,0 +1,51 @@
+.orders-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    margin: 0 !important;
+    cursor: pointer !important;
+    .details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: start !important;
+    }
+    
+}
+.rounded-sm {
+    border-radius: 25px !important;
+}
+.rounded-card {
+    border-radius: 10px !important;
+}
+.arrow_details {
+    font-size: 24px;
+    ;
+}
+.arrow_details_section {
+    width: 25%
+}
+[dir='rtl'] .arrow_details {
+    transform: rotate(180deg);
+}
+@media (max-width: 768px) {
+    .orders-item {
+        flex-direction: column;
+        align-items: start;
+        gap: 5px;
+    }
+    .arrow_details_section {
+        width: 100%;
+    }
+}
+.Completed {
+    background-color: #11e3ab8b;
+
+    color: #047857;
+}
+.InProgress {
+    background-color: #f39c1179;
+    color: #f39c11;
+}

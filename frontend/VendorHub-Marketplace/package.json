@@ -1,0 +1,40 @@
+{
+  "name": "silky-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .js,.vue --max-warnings=0",
+    "format": "prettier . --write",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test -g a11y",
+    "audit": "npm audit --audit-level=high",
+    "security:check": "npm run audit && npm run lint && npm run test && npm run test:e2e",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.0",
+    "@vue/test-utils": "^2.4.6",
+    "@axe-core/playwright": "^4.10.2",
+    "eslint": "^9.10.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-vue": "^9.28.0",
+    "husky": "^9.1.6",
+    "jsdom": "^24.1.3",
+    "lint-staged": "^15.2.10",
+    "playwright": "^1.47.2",
+    "prettier": "^3.3.3",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.1"
+  }
+}

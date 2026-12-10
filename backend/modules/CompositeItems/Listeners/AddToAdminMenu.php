@@ -1,0 +1,49 @@
+<?php
+
+namespace Modules\CompositeItems\Listeners;
+
+use Auth;
+use App\Events\Menu\AdminCreated as Event;
+use App\Traits\Modules;
+
+class AddToAdminMenu
+{
+    use Modules;
+    /**
+     * Handle the event.
+     *
+     * @param Event $event
+     * @return void
+     */
+    public function handle(Event $event)
+    {
+        if (!$this->moduleIsEnabled('composite-items')) {
+            return;
+        }
+
+        $user = Auth::user();
+
+        if (!$user->can(['read-composite-items-composite-items'])) {
+            return;
+        }
+
+        if (!$this->moduleIsEnabled('inventory')) {
+            $event->menu->add([
+                'url' => route('composite-items.composite-items.index'),
+                'title' => trans('composite-items::general.name'),
+                'icon' => 'join_inner',
+                'order' => 21,
+            ]);
+        } else {
+            $item = $event->menu->whereTitle(trim(trans('inventory::general.menu.inventory')));
+            \Log::info("Adding Composite Items to Inventory menu.", [
+                'menu_item_found' => $item !== null,
+                "item" => $item,
+            ]);
+        }
+
+        // \Log::info("Composite Items added to Admin Menu.", [
+        //     "translation" => trans('inventory::general.menu.inventory')
+        // ]);
+    }
+}

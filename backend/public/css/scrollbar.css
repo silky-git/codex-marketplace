@@ -1,0 +1,29 @@
+/* Width */
+
+::-webkit-scrollbar {
+    width: 13px;
+}
+
+
+/* Track */
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+
+/* Handle */
+
+::-webkit-scrollbar-thumb {
+    /* Equivalent to bg-gray-300 (Tailwind) */
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+
+/* Handle on hover */
+
+::-webkit-scrollbar-thumb:hover {
+    /* Equivalent to bg-gray-400 (Tailwind) */
+    background: #9ca3af;
+}

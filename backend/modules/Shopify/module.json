@@ -1,0 +1,15 @@
+{
+    "alias": "shopify",
+    "icon": "fab fa-shopify",
+    "version": "3.0.0",
+    "category": "ecommerce",
+    "active": 1,
+    "providers": [
+        "Modules\\Shopify\\Providers\\Event",
+        "Modules\\Shopify\\Providers\\Main"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "settings": []
+}

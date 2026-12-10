@@ -1,0 +1,79 @@
+/* RTL Modal Fix for vue-js-modal */
+
+html[dir='rtl'],
+html[dir='rtl'] body {
+    direction: rtl;
+}
+
+[dir='rtl'] .page__title {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir='rtl'] .page__sub {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Ensure overlay is visible only when modal is open */
+html[dir='rtl'] body > .v--modal-overlay.open,
+html[dir='rtl'] .v--modal-overlay.open {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999 !important;
+    direction: rtl !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ensure modal box is visible and centered */
+html[dir='rtl'] .v--modal-box.open,
+html[dir='rtl'] .v--modal.open {
+    position: fixed !important;
+    z-index: 1000 !important;
+    direction: rtl !important;
+    max-width: 90vw !important;
+    max-height: 90vh !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+/* Generic RTL modal styles */
+[dir='rtl'] .v--modal-overlay {
+    direction: rtl;
+}
+
+[dir='rtl'] .v--modal-box {
+    direction: rtl;
+}
+
+[dir='rtl'] .modal__panel {
+    direction: rtl;
+}
+
+/* Ensure proper layering */
+body > .v--modal-overlay {
+    z-index: 999;
+}
+
+body > .v--modal-box {
+    z-index: 1000;
+}
+
+/* RFQ Modal Arabic positioning */
+[dir='rtl'] .rfq-modal {
+    left: 0px !important;
+    right: 464px !important;
+}
+
+/* Address Modal Arabic positioning */
+[dir='rtl'] .address-modal {
+    left: 0px !important;
+    right: 520px !important;
+}

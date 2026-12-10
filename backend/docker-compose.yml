@@ -1,0 +1,62 @@
+version: "3"
+
+services:
+  app:
+    build:
+      context: ./
+      dockerfile: Dockerfile.dev
+    ports:
+      - 81:80
+    volumes:
+      - ./:/var/www/html
+    entrypoint: ""
+    networks:
+      - noug
+
+  redis:
+    container_name: accounting_redis
+    hostname: accounting_redis
+    image: redis:7.0.11
+    command: redis-server --port 8855 --appendonly yes --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8855:8855"
+    volumes:
+      - ./local_redis_data:/data
+    networks:
+      - noug
+
+  mysql:
+    image: mysql:5.7
+    container_name: accounting_db
+    environment:
+      MYSQL_ROOT_PASSWORD: dev
+      MYSQL_DATABASE: accounting_db
+      MYSQL_USER: dev
+      MYSQL_PASSWORD: dev
+      MYSQL_AUTHENTICATION_PLUGIN: mysql_native_password
+    ports:
+      - "3355:3306"
+    volumes:
+      - ./mysql:/var/lib/mysql
+    networks:
+      - noug
+
+  # PhpMyAdmin Service
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    links:
+      - mysql
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 1
+      UPLOAD_LIMIT: 100M
+    restart: always
+    ports:
+      - 5566:80
+    networks:
+      - noug
+
+networks:
+  noug:
+    external: true

@@ -1,0 +1,151 @@
+{
+  "polymers": [
+    {
+      "type": "Polyethylene (PE)",
+      "price_per_ton": 4312.50,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Global avg. LDPE/HDPE blended. Prices softened slightly in Asia/NA."
+    },
+    {
+      "type": "Polypropylene (PP)",
+      "price_per_ton": 3750.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "North America lower (~3600 SAR), Europe higher (~5400 SAR)."
+    },
+    {
+      "type": "Polyvinyl Chloride (PVC)",
+      "price_per_ton": 2925.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Near 20-year lows; slight rebound expected after Dec 2025 plant closures."
+    },
+    {
+      "type": "Polystyrene (PS)",
+      "price_per_ton": 5812.50,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Stable. GPPS/HIPS average."
+    },
+    {
+      "type": "Polyethylene Terephthalate (PET)",
+      "price_per_ton": 4125.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Bottle grade. India/China export prices stable to slight increase."
+    },
+    {
+      "type": "Acrylonitrile Butadiene Styrene (ABS)",
+      "price_per_ton": 6937.50,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Standard injection grade."
+    },
+    {
+      "type": "Polycarbonate (PC)",
+      "price_per_ton": 9375.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Wide regional spread: Asia ~7200 SAR, Europe ~11000 SAR."
+    },
+    {
+      "type": "Polyamide (Nylon)",
+      "price_per_ton": 8250.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "PA6/PA66 average."
+    },
+    {
+      "type": "Polyoxymethylene (POM)",
+      "price_per_ton": 8812.50,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Global average for standard grade."
+    },
+    {
+      "type": "Polyurethane (PU)",
+      "price_per_ton": 14250.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "TPU/Elastomer grade estimate."
+    },
+    {
+      "type": "Polylactic Acid (PLA)",
+      "price_per_ton": 9000.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Bioplastic demand steady."
+    },
+    {
+      "type": "Polyethylene Glycol (PEG)",
+      "price_per_ton": 4125.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Industrial grade. Prices fell in Q4 2025."
+    },
+    {
+      "type": "Polytetrafluoroethylene (PTFE)",
+      "price_per_ton": 39375.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "High-performance fluoropolymer."
+    },
+    {
+      "type": "Ethylene Vinyl Acetate (EVA)",
+      "price_per_ton": 7312.50,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Standard 18% VA content."
+    },
+    {
+      "type": "Polybutylene Terephthalate (PBT)",
+      "price_per_ton": 9750.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Engineering grade."
+    },
+    {
+      "type": "Polyphenylene Sulfide (PPS)",
+      "price_per_ton": 31875.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Stable high-performance pricing."
+    },
+    {
+      "type": "Polyimide (PI)",
+      "price_per_ton": 78750.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Varies highly by form (film/resin)."
+    },
+    {
+      "type": "Polyetheretherketone (PEEK)",
+      "price_per_ton": 168750.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Standard unfilled granules range."
+    },
+    {
+      "type": "Polypropylene Random Copolymer (PPR)",
+      "price_per_ton": 4875.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Pipe grade, linked to PP base rates."
+    },
+    {
+      "type": "Polybutadiene (BR)",
+      "price_per_ton": 7125.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Synthetic rubber."
+    },
+    {
+      "type": "Polymethyl Methacrylate (PMMA)",
+      "price_per_ton": 8625.00,
+      "unit": "SAR",
+      "price_date": "2026-01-05",
+      "note": "Virgin pellets."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Jobs\Auth;
+
+use App\Abstracts\Job;
+use App\Events\Auth\RoleDeleted;
+use App\Events\Auth\RoleDeleting;
+use App\Interfaces\Job\ShouldDelete;
+
+class DeleteRole extends Job implements ShouldDelete
+{
+    public function handle(): bool
+    {
+
+        $this->authorize();
+        
+        event(new RoleDeleting($this->model));
+
+        \DB::transaction(function () {
+            $this->model->delete();
+
+            $this->model->flushCache();
+        });
+
+        event(new RoleDeleted($this->model));
+
+        return true;
+    }
+
+
+     /**
+     * Determine if this action is applicable.
+     *
+     * @return void
+     */
+    public function authorize()
+    {
+        if ($relationships = $this->getRelationships()) {
+            $message = trans('messages.warning.deleted', ['name' => $this->model->name, 'text' => implode(', ', $relationships)]);
+
+            throw new \Exception($message);
+        }
+    }
+
+    public function getRelationships()
+    {
+        $rels = [
+            'users' =>  "users",
+        ];
+
+        return $this->countRelationships($this->model, $rels);
+    }
+}

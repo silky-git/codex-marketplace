@@ -1,0 +1,247 @@
+// Mobile Utilities - Responsive design helpers
+
+// Grid system fixes for mobile
+@mixin mobile-grid {
+  .row {
+    margin-left: -8px;
+    margin-right: -8px;
+
+    @include mq('md') {
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    @include mq('lg') {
+      margin-left: -12px;
+      margin-right: -12px;
+    }
+  }
+
+  .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, 
+  .col-7, .col-8, .col-9, .col-10, .col-11, .col-12,
+  .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+  .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
+  .col-lg-1, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6,
+  .col-xl-1, .col-xl-2, .col-xl-3, .col-xl-4, .col-xl-5, .col-xl-6 {
+    padding-left: 8px;
+    padding-right: 8px;
+
+    @include mq('md') {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    @include mq('lg') {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+}
+
+// Responsive images
+@mixin responsive-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Responsive video/iframe containers
+@mixin responsive-embed {
+  position: relative;
+  padding-bottom: 56.25%; // 16:9 aspect ratio
+  overflow: hidden;
+
+  iframe,
+  object,
+  embed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Responsive text truncation
+@mixin line-clamp($lines: 1) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Responsive font sizing
+@mixin responsive-text($mobile, $tablet: $mobile, $desktop: $tablet, $lg: $desktop) {
+  font-size: $mobile;
+
+  @include mq('md') {
+    font-size: $tablet;
+  }
+
+  @include mq('lg') {
+    font-size: $desktop;
+  }
+
+  @include mq('xl') {
+    font-size: $lg;
+  }
+}
+
+// Responsive padding
+@mixin responsive-padding($mobile, $tablet: $mobile, $desktop: $tablet) {
+  padding: $mobile;
+
+  @include mq('md') {
+    padding: $tablet;
+  }
+
+  @include mq('lg') {
+    padding: $desktop;
+  }
+}
+
+// Responsive padding vertical
+@mixin responsive-padding-y($mobile, $tablet: $mobile, $desktop: $tablet) {
+  padding-top: $mobile;
+  padding-bottom: $mobile;
+
+  @include mq('md') {
+    padding-top: $tablet;
+    padding-bottom: $tablet;
+  }
+
+  @include mq('lg') {
+    padding-top: $desktop;
+    padding-bottom: $desktop;
+  }
+}
+
+// Responsive padding horizontal
+@mixin responsive-padding-x($mobile, $tablet: $mobile, $desktop: $tablet) {
+  padding-left: $mobile;
+  padding-right: $mobile;
+
+  @include mq('md') {
+    padding-left: $tablet;
+    padding-right: $tablet;
+  }
+
+  @include mq('lg') {
+    padding-left: $desktop;
+    padding-right: $desktop;
+  }
+}
+
+// Responsive margin
+@mixin responsive-margin($mobile, $tablet: $mobile, $desktop: $tablet) {
+  margin: $mobile;
+
+  @include mq('md') {
+    margin: $tablet;
+  }
+
+  @include mq('lg') {
+    margin: $desktop;
+  }
+}
+
+// Responsive margin vertical
+@mixin responsive-margin-y($mobile, $tablet: $mobile, $desktop: $tablet) {
+  margin-top: $mobile;
+  margin-bottom: $mobile;
+
+  @include mq('md') {
+    margin-top: $tablet;
+    margin-bottom: $tablet;
+  }
+
+  @include mq('lg') {
+    margin-top: $desktop;
+    margin-bottom: $desktop;
+  }
+}
+
+// Responsive gap for flexbox
+@mixin responsive-gap($mobile, $tablet: $mobile, $desktop: $tablet) {
+  gap: $mobile;
+
+  @include mq('md') {
+    gap: $tablet;
+  }
+
+  @include mq('lg') {
+    gap: $desktop;
+  }
+}
+
+// Touch-friendly tap targets
+@mixin touch-target($size: 44px) {
+  min-height: $size;
+  min-width: $size;
+  padding: max((($size - 1em) / 2), 0.5em);
+
+  @include mq('lg') {
+    min-height: auto;
+    min-width: auto;
+  }
+}
+
+// Responsive container
+@mixin responsive-container($mobile: auto, $tablet: auto, $desktop: auto) {
+  width: $mobile;
+  max-width: 100%;
+
+  @include mq('md') {
+    width: $tablet;
+  }
+
+  @include mq('lg') {
+    width: $desktop;
+  }
+}
+
+// Flex column on mobile, row on desktop
+@mixin flex-mobile-column {
+  display: flex;
+  flex-direction: column;
+
+  @include mq('lg') {
+    flex-direction: row;
+  }
+}
+
+// Grid auto-fit with responsive column size
+@mixin responsive-grid($min-col-width: 250px, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min($min-col-width, 100%), 1fr));
+  gap: $gap;
+}
+
+// Responsive button sizing
+@mixin responsive-button {
+  padding: 8px 12px;
+  font-size: 12px;
+
+  @include mq('md') {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  @include mq('lg') {
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+}
+
+// Safe area support for notched devices
+@mixin safe-area-padding($property: padding, $direction: all) {
+  @if $direction == 'all' {
+    #{$property}: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  } @else if $direction == 'horizontal' {
+    #{$property}-left: max(1rem, env(safe-area-inset-left));
+    #{$property}-right: max(1rem, env(safe-area-inset-right));
+  } @else if $direction == 'vertical' {
+    #{$property}-top: max(1rem, env(safe-area-inset-top));
+    #{$property}-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}

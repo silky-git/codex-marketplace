@@ -1,0 +1,35 @@
+<?php
+
+return [
+  'name' => 'PoS',
+  'description' => 'Automate your retail with the Point of Sale app',
+  'orders' => 'Order|Orders',
+  'barcode' => 'Barcode',
+  'empty' => 
+  [
+    'orders' => 'Orders keep financial data of purchases made through PoS.',
+    'promotions' => 'Point of Sale: General Promotions (not yet added]',
+ ],
+  'channed_id' => 'Channel ID',
+  'promotions' => 'Promotions',
+  'start_time' => 'Start Time',
+  'end_time' => 'End Time',
+  'discount' => 'Discount',
+  'type' => 'Type',
+  'promotion' => 'Promotion',
+  'promotion_period' => 'Promotion Period',
+  'days' => 'Days',
+  'pos-order' => 'POS Order|POS Orders',
+  'employee_shift_report' => 'Employee Shift Report',
+  'cash_register' => 'Cash Register',
+  'user_name' => 'User Name',
+  'total' => 'Total',
+  'location' => 'Location',
+  'start_date' => 'Start Date',
+  'end_date' => 'End Date',
+  'status' => 'Status',
+  'sales_transactions_report' => 'Sales Transactions Report',
+  'error_shift' => 'Unable to create a new POS shift.',
+  'module' => 'Pos',
+  'walk_in_customer' => 'Walk-in customer',
+];

@@ -1,0 +1,25 @@
+{
+    "alias": "salesperson",
+    "icon": "fa fa-users",
+    "version": "2.0.2",
+    "category": "operation",
+    "active": 1,
+    "providers": [
+        "Modules\\Salesperson\\Providers\\Event",
+        "Modules\\Salesperson\\Providers\\Main",
+        "Modules\\Salesperson\\Providers\\Observer",
+        "Modules\\Salesperson\\Providers\\ViewComposer"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "reports": [
+        "Modules\\Salesperson\\Reports\\InvoiceAmount",
+        "Modules\\Salesperson\\Reports\\InvoiceCount"
+    ],
+    "widgets": [],
+    "settings": [],
+    "extra-modules": {
+        "employees": "required"
+    }
+}

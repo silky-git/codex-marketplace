@@ -1,0 +1,4136 @@
+name: Endpoints
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/ping
+    metadata:
+      title: 'Responds with a status for heath check.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/users/{user_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/users/{user_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/users
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/users
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: possimus
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'يجب أن تحتوي خانة value على عنوان <strong>بريد إلكتروني</strong> صحيح.'
+        required: true
+        example: carter.derek@example.com
+        type: string
+        custom: []
+      current_password:
+        name: current_password
+        description: 'الخانة value إلزامية إذا كانت خانة <code>change_password</code> تساوي <code>true</code>.'
+        required: false
+        example: null
+        type: string
+        custom: []
+      password:
+        name: password
+        description: 'الخانة value إلزامية إذا كانت خانة <code>change_password</code> تساوي <code>true</code>.'
+        required: false
+        example: null
+        type: string
+        custom: []
+      companies:
+        name: companies
+        description: ''
+        required: true
+        example: velit
+        type: string
+        custom: []
+      roles:
+        name: roles
+        description: ''
+        required: true
+        example: dolores
+        type: string
+        custom: []
+      picture:
+        name: picture
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/users/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the user.'
+        required: true
+        example: veritatis
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/users/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: tempora
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'يجب أن تحتوي خانة value على عنوان <strong>بريد إلكتروني</strong> صحيح.'
+        required: true
+        example: caesar.simonis@example.com
+        type: string
+        custom: []
+      current_password:
+        name: current_password
+        description: 'الخانة value إلزامية إذا كانت خانة <code>change_password</code> تساوي <code>true</code>.'
+        required: false
+        example: null
+        type: string
+        custom: []
+      password:
+        name: password
+        description: 'الخانة value إلزامية إذا كانت خانة <code>change_password</code> تساوي <code>true</code>.'
+        required: false
+        example: null
+        type: string
+        custom: []
+      companies:
+        name: companies
+        description: ''
+        required: true
+        example: sed
+        type: string
+        custom: []
+      roles:
+        name: roles
+        description: ''
+        required: true
+        example: quam
+        type: string
+        custom: []
+      picture:
+        name: picture
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/users/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/companies/{company_id}/owner'
+    metadata:
+      title: 'Check user company assignment'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      company_id:
+        name: company_id
+        description: 'The ID of the company.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/companies/{company_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      company_id:
+        name: company_id
+        description: 'The ID of the company.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/companies/{company_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      company_id:
+        name: company_id
+        description: 'The ID of the company.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/companies
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/companies
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: vel
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'يجب أن تحتوي خانة value على عنوان <strong>بريد إلكتروني</strong> صحيح.'
+        required: true
+        example: ibartell@example.com
+        type: string
+        custom: []
+      currency:
+        name: currency
+        description: ''
+        required: true
+        example: doloribus
+        type: string
+        custom: []
+      domain:
+        name: domain
+        description: ''
+        required: false
+        example: repellat
+        type: string
+        custom: []
+      logo:
+        name: logo
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/companies/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the company.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/companies/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the company.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: rem
+        type: string
+        custom: []
+      email:
+        name: email
+        description: 'يجب أن تحتوي خانة value على عنوان <strong>بريد إلكتروني</strong> صحيح.'
+        required: true
+        example: mckenzie.hubert@example.net
+        type: string
+        custom: []
+      currency:
+        name: currency
+        description: ''
+        required: true
+        example: placeat
+        type: string
+        custom: []
+      domain:
+        name: domain
+        description: ''
+        required: false
+        example: voluptatum
+        type: string
+        custom: []
+      logo:
+        name: logo
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/companies/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the company.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/dashboards/{dashboard_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      dashboard_id:
+        name: dashboard_id
+        description: 'The ID of the dashboard.'
+        required: true
+        example: 3
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/dashboards/{dashboard_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      dashboard_id:
+        name: dashboard_id
+        description: 'The ID of the dashboard.'
+        required: true
+        example: 14
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/dashboards
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/dashboards
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: sit
+        type: string
+        custom: []
+      users:
+        name: users
+        description: ''
+        required: true
+        example:
+          - aut
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/dashboards/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the dashboard.'
+        required: true
+        example: eum
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/dashboards/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the dashboard.'
+        required: true
+        example: 19
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: cumque
+        type: string
+        custom: []
+      users:
+        name: users
+        description: ''
+        required: true
+        example:
+          - ut
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/dashboards/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the dashboard.'
+        required: true
+        example: 14
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/items/{item_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      item_id:
+        name: item_id
+        description: 'The ID of the item.'
+        required: true
+        example: 8
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/items/{item_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      item_id:
+        name: item_id
+        description: 'The ID of the item.'
+        required: true
+        example: 13
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/items
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/items
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: sapiente
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: ut
+        type: string
+        custom: []
+      sale_price:
+        name: sale_price
+        description: 'تنسيق هذه الخانة value <strong>غير صالحة</strong>.'
+        required: false
+        example: '="*vU~{0,1}5)76'
+        type: string
+        custom: []
+      purchase_price:
+        name: purchase_price
+        description: 'تنسيق هذه الخانة value <strong>غير صالحة</strong>.'
+        required: false
+        example: '=z~e7{0,1}3,31910085'
+        type: string
+        custom: []
+      tax_ids:
+        name: tax_ids
+        description: ''
+        required: false
+        example:
+          - sequi
+        type: 'string[]'
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: false
+        example: 5
+        type: integer
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        custom: []
+      picture:
+        name: picture
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/items/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the item.'
+        required: true
+        example: ut
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/items/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the item.'
+        required: true
+        example: 11
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: et
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: delectus
+        type: string
+        custom: []
+      sale_price:
+        name: sale_price
+        description: 'تنسيق هذه الخانة value <strong>غير صالحة</strong>.'
+        required: false
+        example: '=*H{0,1}8)9'
+        type: string
+        custom: []
+      purchase_price:
+        name: purchase_price
+        description: 'تنسيق هذه الخانة value <strong>غير صالحة</strong>.'
+        required: false
+        example: '=T[{0,1}8)55'
+        type: string
+        custom: []
+      tax_ids:
+        name: tax_ids
+        description: ''
+        required: false
+        example:
+          - quis
+        type: 'string[]'
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: false
+        example: 7
+        type: integer
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        custom: []
+      picture:
+        name: picture
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/items/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the item.'
+        required: true
+        example: 11
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/contacts/{contact_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      contact_id:
+        name: contact_id
+        description: 'The ID of the contact.'
+        required: true
+        example: 9
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/contacts/{contact_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      contact_id:
+        name: contact_id
+        description: 'The ID of the contact.'
+        required: true
+        example: 18
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/contacts
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/contacts
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: alias
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: dolorem
+        type: string
+        custom: []
+      email:
+        name: email
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      user_id:
+        name: user_id
+        description: ''
+        required: false
+        example: 6
+        type: integer
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: est
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      logo:
+        name: logo
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/contacts/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the contact.'
+        required: true
+        example: ut
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/contacts/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the contact.'
+        required: true
+        example: 4
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: voluptas
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: fuga
+        type: string
+        custom: []
+      email:
+        name: email
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      user_id:
+        name: user_id
+        description: ''
+        required: false
+        example: 20
+        type: integer
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: quis
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        custom: []
+      logo:
+        name: logo
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/contacts/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the contact.'
+        required: true
+        example: 16
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/documents
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/documents
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: temporibus
+        type: string
+        custom: []
+      document_number:
+        name: document_number
+        description: ''
+        required: true
+        example: impedit
+        type: string
+        custom: []
+      status:
+        name: status
+        description: ''
+        required: true
+        example: ipsa
+        type: string
+        custom: []
+      issued_at:
+        name: issued_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا سابقًا أو مطابقًا للتاريخ <code>due_at</code>.'
+        required: true
+        example: '2017-03-26'
+        type: string
+        custom: []
+      due_at:
+        name: due_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا لاحقًا أو مطابقًا للتاريخ <code>issued_at</code>.'
+        required: true
+        example: '2047-06-14'
+        type: string
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: occaecati
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: qui
+        type: string
+        custom: []
+      currency_rate:
+        name: currency_rate
+        description: ''
+        required: true
+        example: error
+        type: string
+        custom: []
+      contact_id:
+        name: contact_id
+        description: ''
+        required: true
+        example: 6
+        type: integer
+        custom: []
+      contact_name:
+        name: contact_name
+        description: ''
+        required: true
+        example: sit
+        type: string
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: true
+        example: 19
+        type: integer
+        custom: []
+      company_logo:
+        name: company_logo
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_count:
+        name: recurring_count
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_interval:
+        name: recurring_interval
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      items:
+        name: items
+        description: ''
+        required: false
+        example:
+          - []
+        type: 'object[]'
+        custom: []
+      'items[].name':
+        name: 'items[].name'
+        description: ''
+        required: true
+        example: est
+        type: string
+        custom: []
+      'items[].price':
+        name: 'items[].price'
+        description: ''
+        required: true
+        example: aut
+        type: string
+        custom: []
+      attachment:
+        name: attachment
+        description: ''
+        required: false
+        example:
+          - null
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/documents/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the document.'
+        required: true
+        example: aut
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/documents/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the document.'
+        required: true
+        example: 10
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: fuga
+        type: string
+        custom: []
+      document_number:
+        name: document_number
+        description: ''
+        required: true
+        example: molestias
+        type: string
+        custom: []
+      status:
+        name: status
+        description: ''
+        required: true
+        example: laudantium
+        type: string
+        custom: []
+      issued_at:
+        name: issued_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا سابقًا أو مطابقًا للتاريخ <code>due_at</code>.'
+        required: true
+        example: '2002-12-13'
+        type: string
+        custom: []
+      due_at:
+        name: due_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا لاحقًا أو مطابقًا للتاريخ <code>issued_at</code>.'
+        required: true
+        example: '2075-10-24'
+        type: string
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: consequatur
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: sit
+        type: string
+        custom: []
+      currency_rate:
+        name: currency_rate
+        description: ''
+        required: true
+        example: nisi
+        type: string
+        custom: []
+      contact_id:
+        name: contact_id
+        description: ''
+        required: true
+        example: 12
+        type: integer
+        custom: []
+      contact_name:
+        name: contact_name
+        description: ''
+        required: true
+        example: aspernatur
+        type: string
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: true
+        example: 20
+        type: integer
+        custom: []
+      company_logo:
+        name: company_logo
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_count:
+        name: recurring_count
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_interval:
+        name: recurring_interval
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      items:
+        name: items
+        description: ''
+        required: false
+        example:
+          - []
+        type: 'object[]'
+        custom: []
+      'items[].name':
+        name: 'items[].name'
+        description: ''
+        required: true
+        example: libero
+        type: string
+        custom: []
+      'items[].price':
+        name: 'items[].price'
+        description: ''
+        required: true
+        example: et
+        type: string
+        custom: []
+      attachment:
+        name: attachment
+        description: ''
+        required: false
+        example:
+          - null
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/documents/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the document.'
+        required: true
+        example: 14
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/documents/{document_id}/transactions'
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      document_id:
+        name: document_id
+        description: 'The ID of the document.'
+        required: true
+        example: et
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: 'api/documents/{document}/transactions'
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      document:
+        name: document
+        description: 'The document.'
+        required: true
+        example: sed
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: cumque
+        type: string
+        custom: []
+      number:
+        name: number
+        description: ''
+        required: true
+        example: error
+        type: string
+        custom: []
+      account_id:
+        name: account_id
+        description: ''
+        required: true
+        example: 2
+        type: integer
+        custom: []
+      paid_at:
+        name: paid_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
+        required: true
+        example: '2022-08-22 10:49:25'
+        type: string
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: aut
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: neque
+        type: string
+        custom: []
+      currency_rate:
+        name: currency_rate
+        description: ''
+        required: true
+        example: maxime
+        type: string
+        custom: []
+      document_id:
+        name: document_id
+        description: ''
+        required: false
+        example: 10
+        type: integer
+        custom: []
+      contact_id:
+        name: contact_id
+        description: ''
+        required: false
+        example: 2
+        type: integer
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: true
+        example: 12
+        type: integer
+        custom: []
+      payment_method:
+        name: payment_method
+        description: ''
+        required: true
+        example: cupiditate
+        type: string
+        custom: []
+      recurring_count:
+        name: recurring_count
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_interval:
+        name: recurring_interval
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      attachment:
+        name: attachment
+        description: ''
+        required: false
+        example:
+          - null
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/documents/{document_id}/transactions/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      document_id:
+        name: document_id
+        description: 'The ID of the document.'
+        required: true
+        example: deserunt
+        type: string
+        custom: []
+      id:
+        name: id
+        description: 'The ID of the transaction.'
+        required: true
+        example: tempore
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/documents/{document_id}/transactions/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      document_id:
+        name: document_id
+        description: 'The ID of the document.'
+        required: true
+        example: enim
+        type: string
+        custom: []
+      id:
+        name: id
+        description: 'The ID of the transaction.'
+        required: true
+        example: ea
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/accounts/{account_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      account_id:
+        name: account_id
+        description: 'The ID of the account.'
+        required: true
+        example: 17
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/accounts/{account_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      account_id:
+        name: account_id
+        description: 'The ID of the account.'
+        required: true
+        example: 12
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/accounts
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/accounts
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: soluta
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: iusto
+        type: string
+        custom: []
+      number:
+        name: number
+        description: ''
+        required: true
+        example: reiciendis
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: qui
+        type: string
+        custom: []
+      opening_balance:
+        name: opening_balance
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/accounts/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the account.'
+        required: true
+        example: laboriosam
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/accounts/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the account.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: asperiores
+        type: string
+        custom: []
+      name:
+        name: name
+        description: ''
+        required: true
+        example: nesciunt
+        type: string
+        custom: []
+      number:
+        name: number
+        description: ''
+        required: true
+        example: autem
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: cumque
+        type: string
+        custom: []
+      opening_balance:
+        name: opening_balance
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/accounts/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the account.'
+        required: true
+        example: 6
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/reconciliations
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/reconciliations
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      account_id:
+        name: account_id
+        description: ''
+        required: true
+        example: 19
+        type: integer
+        custom: []
+      started_at:
+        name: started_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا سابقًا أو مطابقًا للتاريخ <code>ended_at</code>.'
+        required: true
+        example: '2020-03-25'
+        type: string
+        custom: []
+      ended_at:
+        name: ended_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا لاحقًا أو مطابقًا للتاريخ <code>started_at</code>.'
+        required: true
+        example: '2108-01-03'
+        type: string
+        custom: []
+      closing_balance:
+        name: closing_balance
+        description: ''
+        required: true
+        example: hic
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/reconciliations/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the reconciliation.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/reconciliations/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the reconciliation.'
+        required: true
+        example: 14
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      account_id:
+        name: account_id
+        description: ''
+        required: true
+        example: 19
+        type: integer
+        custom: []
+      started_at:
+        name: started_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا سابقًا أو مطابقًا للتاريخ <code>ended_at</code>.'
+        required: true
+        example: '2006-01-02'
+        type: string
+        custom: []
+      ended_at:
+        name: ended_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. يجب على خانة value أن تكون تاريخًا لاحقًا أو مطابقًا للتاريخ <code>started_at</code>.'
+        required: true
+        example: '2026-05-24'
+        type: string
+        custom: []
+      closing_balance:
+        name: closing_balance
+        description: ''
+        required: true
+        example: occaecati
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/reconciliations/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the reconciliation.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/transactions
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/transactions
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: dignissimos
+        type: string
+        custom: []
+      number:
+        name: number
+        description: ''
+        required: true
+        example: sed
+        type: string
+        custom: []
+      account_id:
+        name: account_id
+        description: ''
+        required: true
+        example: 13
+        type: integer
+        custom: []
+      paid_at:
+        name: paid_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
+        required: true
+        example: '2022-08-22 10:49:25'
+        type: string
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: similique
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: quae
+        type: string
+        custom: []
+      currency_rate:
+        name: currency_rate
+        description: ''
+        required: true
+        example: minima
+        type: string
+        custom: []
+      document_id:
+        name: document_id
+        description: ''
+        required: false
+        example: 2
+        type: integer
+        custom: []
+      contact_id:
+        name: contact_id
+        description: ''
+        required: false
+        example: 18
+        type: integer
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: true
+        example: 17
+        type: integer
+        custom: []
+      payment_method:
+        name: payment_method
+        description: ''
+        required: true
+        example: minima
+        type: string
+        custom: []
+      recurring_count:
+        name: recurring_count
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_interval:
+        name: recurring_interval
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      attachment:
+        name: attachment
+        description: ''
+        required: false
+        example:
+          - null
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/transactions/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the transaction.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/transactions/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the transaction.'
+        required: true
+        example: 5
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: ''
+        required: true
+        example: quas
+        type: string
+        custom: []
+      number:
+        name: number
+        description: ''
+        required: true
+        example: et
+        type: string
+        custom: []
+      account_id:
+        name: account_id
+        description: ''
+        required: true
+        example: 19
+        type: integer
+        custom: []
+      paid_at:
+        name: paid_at
+        description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
+        required: true
+        example: '2022-08-22 10:49:25'
+        type: string
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: incidunt
+        type: string
+        custom: []
+      currency_code:
+        name: currency_code
+        description: ''
+        required: true
+        example: nostrum
+        type: string
+        custom: []
+      currency_rate:
+        name: currency_rate
+        description: ''
+        required: true
+        example: facere
+        type: string
+        custom: []
+      document_id:
+        name: document_id
+        description: ''
+        required: false
+        example: 16
+        type: integer
+        custom: []
+      contact_id:
+        name: contact_id
+        description: ''
+        required: false
+        example: 9
+        type: integer
+        custom: []
+      category_id:
+        name: category_id
+        description: ''
+        required: true
+        example: 19
+        type: integer
+        custom: []
+      payment_method:
+        name: payment_method
+        description: ''
+        required: true
+        example: quia
+        type: string
+        custom: []
+      recurring_count:
+        name: recurring_count
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      recurring_interval:
+        name: recurring_interval
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+      attachment:
+        name: attachment
+        description: ''
+        required: false
+        example:
+          - null
+        type: 'string[]'
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/transactions/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the transaction.'
+        required: true
+        example: 8
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/transfers
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/transfers
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      from_account_id:
+        name: from_account_id
+        description: ''
+        required: true
+        example: 19
+        type: integer
+        custom: []
+      to_account_id:
+        name: to_account_id
+        description: ''
+        required: true
+        example: 20
+        type: integer
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: nam
+        type: string
+        custom: []
+      transferred_at:
+        name: transferred_at
+        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+        required: true
+        example: '2022-08-22'
+        type: string
+        custom: []
+      payment_method:
+        name: payment_method
+        description: ''
+        required: true
+        example: iusto
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/transfers/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the transfer.'
+        required: true
+        example: 3
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/transfers/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the transfer.'
+        required: true
+        example: 3
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      from_account_id:
+        name: from_account_id
+        description: ''
+        required: true
+        example: 5
+        type: integer
+        custom: []
+      to_account_id:
+        name: to_account_id
+        description: ''
+        required: true
+        example: 2
+        type: integer
+        custom: []
+      amount:
+        name: amount
+        description: ''
+        required: true
+        example: voluptas
+        type: string
+        custom: []
+      transferred_at:
+        name: transferred_at
+        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+        required: true
+        example: '2022-08-22'
+        type: string
+        custom: []
+      payment_method:
+        name: payment_method
+        description: ''
+        required: true
+        example: accusamus
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/transfers/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the transfer.'
+        required: true
+        example: 11
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/reports
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/reports
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: deleniti
+        type: string
+        custom: []
+      description:
+        name: description
+        description: ''
+        required: true
+        example: atque
+        type: string
+        custom: []
+      class:
+        name: class
+        description: ''
+        required: true
+        example: rerum
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/reports/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the report.'
+        required: true
+        example: 8
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/reports/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the report.'
+        required: true
+        example: 16
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: molestias
+        type: string
+        custom: []
+      description:
+        name: description
+        description: ''
+        required: true
+        example: voluptas
+        type: string
+        custom: []
+      class:
+        name: class
+        description: ''
+        required: true
+        example: ut
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/reports/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the report.'
+        required: true
+        example: 2
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/categories/{category_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      category_id:
+        name: category_id
+        description: 'The ID of the category.'
+        required: true
+        example: 2
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/categories/{category_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      category_id:
+        name: category_id
+        description: 'The ID of the category.'
+        required: true
+        example: 3
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/categories
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/categories/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the category.'
+        required: true
+        example: 7
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/categories/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the category.'
+        required: true
+        example: 6
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/currencies/{currency_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      currency_id:
+        name: currency_id
+        description: 'The ID of the currency.'
+        required: true
+        example: 9
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/currencies/{currency_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      currency_id:
+        name: currency_id
+        description: 'The ID of the currency.'
+        required: true
+        example: 20
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/currencies
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/currencies
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: maxime
+        type: string
+        custom: []
+      code:
+        name: code
+        description: ''
+        required: true
+        example: provident
+        type: string
+        custom: []
+      rate:
+        name: rate
+        description: ''
+        required: true
+        example: provident
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      default_currency:
+        name: default_currency
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      symbol_first:
+        name: symbol_first
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        custom: []
+      thousands_separator:
+        name: thousands_separator
+        description: 'يجب أن تكون الخانتان value و <code>decimal_mark</code> <strong>مُختلفتان</strong>.'
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/currencies/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the currency.'
+        required: true
+        example: veniam
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/currencies/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the currency.'
+        required: true
+        example: 20
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: et
+        type: string
+        custom: []
+      code:
+        name: code
+        description: ''
+        required: true
+        example: numquam
+        type: string
+        custom: []
+      rate:
+        name: rate
+        description: ''
+        required: true
+        example: quia
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      default_currency:
+        name: default_currency
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        custom: []
+      symbol_first:
+        name: symbol_first
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        custom: []
+      thousands_separator:
+        name: thousands_separator
+        description: 'يجب أن تكون الخانتان value و <code>decimal_mark</code> <strong>مُختلفتان</strong>.'
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/currencies/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the currency.'
+        required: true
+        example: 19
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/taxes/{tax_id}/enable'
+    metadata:
+      title: 'Enable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      tax_id:
+        name: tax_id
+        description: 'The ID of the tax.'
+        required: true
+        example: 1
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/taxes/{tax_id}/disable'
+    metadata:
+      title: 'Disable the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      tax_id:
+        name: tax_id
+        description: 'The ID of the tax.'
+        required: true
+        example: 4
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/taxes
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/taxes
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: id
+        type: string
+        custom: []
+      rate:
+        name: rate
+        description: 'يجب أن تحتوي خانة value على عدد 0 من الأحرف على الأقل. يجب ألا تتجاوز خانة value على عدد أكبر من 100 من الأحرف.'
+        required: true
+        example: hnxprpmejbpqzqaqxaklgrzcq
+        type: string
+        custom: []
+      type:
+        name: type
+        description: ''
+        required: true
+        example: sed
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/taxes/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the tax.'
+        required: true
+        example: 11
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/taxes/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the tax.'
+        required: true
+        example: 7
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: ''
+        required: true
+        example: doloribus
+        type: string
+        custom: []
+      rate:
+        name: rate
+        description: 'يجب أن تحتوي خانة value على عدد 0 من الأحرف على الأقل. يجب ألا تتجاوز خانة value على عدد أكبر من 100 من الأحرف.'
+        required: true
+        example: hwbfwriqthdusqevpa
+        type: string
+        custom: []
+      type:
+        name: type
+        description: ''
+        required: true
+        example: tempora
+        type: string
+        custom: []
+      enabled:
+        name: enabled
+        description: ''
+        required: false
+        example: null
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/taxes/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the tax.'
+        required: true
+        example: 7
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: api/settings
+    metadata:
+      title: 'Display a listing of the resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/settings
+    metadata:
+      title: 'Store a newly created resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/settings/{id}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the setting.'
+        required: true
+        example: harum
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/settings/{id}'
+    metadata:
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the setting.'
+        required: true
+        example: 6
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/settings/{id}'
+    metadata:
+      title: 'Remove the specified resource from storage.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the setting.'
+        required: true
+        example: 20
+        type: integer
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses: []
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/translations/{locale}/all'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      locale:
+        name: locale
+        description: ''
+        required: true
+        example: laborum
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/translations/{locale}/{file}'
+    metadata:
+      title: 'Display the specified resource.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      locale:
+        name: locale
+        description: ''
+        required: true
+        example: commodi
+        type: string
+        custom: []
+      file:
+        name: file
+        description: ''
+        required: true
+        example: expedita
+        type: string
+        custom: []
+    queryParameters: []
+    bodyParameters: []
+    responses:
+      -
+        status: 500
+        content: '{"message":"Unauthenticated.","status_code":500}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+  -
+    httpMethods:
+      - POST
+    uri: api/auth/login
+    metadata:
+      title: 'Handle the incoming request.'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    queryParameters: []
+    bodyParameters:
+      email:
+        name: email
+        description: 'يجب أن تحتوي خانة value على عنوان <strong>بريد إلكتروني</strong> صحيح.'
+        required: true
+        example: bradly84@example.net
+        type: string
+        custom: []
+      password:
+        name: password
+        description: ''
+        required: true
+        example: cumque
+        type: string
+        custom: []
+    responses: []
+    responseFields: []
