@@ -1,0 +1,9 @@
+.git
+node_modules
+var
+.env
+.env.*
+*.sqlite*
+qa-output
+__pycache__
+

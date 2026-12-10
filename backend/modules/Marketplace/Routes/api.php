@@ -25,6 +25,9 @@ Route::group(['middleware' => ['api-language'], 'prefix' => 'api/marketplace'], 
 
 // Protected Routes
 Route::api('marketplace', function () {
+    Route::post('nexus/launch', \Modules\Marketplace\Http\Controllers\Api\V2\NexusLaunchController::class)->middleware('auth:api');
+    Route::get('buyer-rfqs', \Modules\Marketplace\Http\Controllers\Api\V2\BuyerRfqController::class)->middleware('auth:api');
+
     Route::group(['prefix' => 'cart', 'middleware' => ['api-language']], function () {
         Route::get('/', [CartController::class, 'cart']);
         Route::post('/', [CartController::class, 'addProducts']);

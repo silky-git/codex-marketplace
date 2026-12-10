@@ -1,28 +1,20 @@
 <template>
     <header class="header">
         <div class="container-index header__inner">
-            <!-- Indeal brand logo -->
-            <nuxt-link to="/" aria-label="Indeal" class="header__logo">
-                <img
-                    v-lazy="'/images/image-logo-white.png'"
-                    class="bg-transparent"
-                    width="100"
-                    height="100"
-                    srcset="/images/indeal-logo-white.png 1x"
-                    alt="Indeal Logo"
-                    loading="lazy"
-                />
-            </nuxt-link>
-
+            <button class="ss-menu-toggle" type="button" :aria-label="$t('workspace.collapse')" aria-controls="marketplace-navigation" @click="$emit('toggle-menu')"><i class="icon-bars" aria-hidden="true" /></button>
+            <nuxt-link :to="localePath('/')" aria-label="Silky Systems" class="header__logo"><img src="/silky/silky-systems.png" width="104" height="36" alt="Silky Systems"></nuxt-link>
             <div class="search" role="search">
-                <span style="opacity:.65">⌕</span>
+                <i class="icon-search" aria-hidden="true" />
                 <input
+                    ref="globalSearch"
+                    :aria-label="t('searchPlaceholder')"
                     v-model="q"
                     :placeholder="t('searchPlaceholder')"
                     @keydown.enter="submit"
                     @focus="handleFocus"
                     @blur="handleBlur"
                 />
+                <kbd aria-hidden="true">Ctrl K</kbd>
                 <!-- Search Suggestions Dropdown -->
                 <div v-if="showSuggestions" class="search-suggestions">
                     <div v-if="searchLoading" class="suggestion-loading">
@@ -88,7 +80,7 @@
                 <button
                     v-if="!isLoggedInVendor"
                     class="seller-btn"
-                    @click="handleSellOnIndeal"
+                    @click="openSellerRegistration"
                     :title="$t('becomeSeller')"
                 >
                     {{ $t('becomeSeller') || 'Become a Seller' }}
@@ -384,10 +376,16 @@ export default {
         }
     },
     methods: {
+        focusShortcut(event) {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                this.$refs.globalSearch.focus();
+            }
+        },
         t(key) {
             return this.$i18n.t(key) || key;
         },
-        handleSellOnIndeal() {
+        openSellerRegistration() {
             // Check if user is logged in
             if (!this.isLoggedIn) {
                 // Not logged in → Create vendor account (full registration)
@@ -503,6 +501,7 @@ export default {
             return text.replace(regex, '<mark>$1</mark>');
         },
         async fetchLocationName() {
+            if (!process.env.VUE_APP_GEOCODE_KEY) return;
             if (!this.latitude || !this.longitude) {
                 this.locationError = true;
                 return;
@@ -512,7 +511,7 @@ export default {
                 this.locationError = false;
                 // Fetch location in English
                 const responseEn = await fetch(
-                    `https://geocode.maps.co/reverse?lat=${this.latitude}&lon=${this.longitude}&api_key=6957899bd2ea3300548229njl77029a&accept-language=en`
+                    `https://geocode.maps.co/reverse?lat=${this.latitude}&lon=${this.longitude}&api_key=${encodeURIComponent(process.env.VUE_APP_GEOCODE_KEY)}&accept-language=en`
                 );
                 const dataEn = await responseEn.json();
                 if (dataEn.address) {
@@ -551,16 +550,19 @@ export default {
         }
     },
     mounted() {
+        document.addEventListener('keydown', this.focusShortcut);
         this.fetchLocationName();
         document.addEventListener(
             'click',
-            this.handleClickOutsideLangDropdown.bind(this)
+            this.handleClickOutsideLangDropdown
         );
     },
     beforeDestroy() {
+        document.removeEventListener('keydown', this.focusShortcut);
+        clearTimeout(this.searchTimeout);
         document.removeEventListener(
             'click',
-            this.handleClickOutsideLangDropdown.bind(this)
+            this.handleClickOutsideLangDropdown
         );
     }
 };
