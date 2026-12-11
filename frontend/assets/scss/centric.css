@@ -70,3 +70,7 @@
  .ss-shell .header .header__inner{padding:0 8px;gap:7px}.ss-shell .header .header__logo img{width:74px;height:34px}.ss-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:580px){.ss-welcome{grid-template-columns:1fr;gap:13px}.ss-welcome-links{border:0;border-block-start:1px solid var(--ss-line);padding:7px 0 0}.ss-shell .header .seller-btn,.ss-shell .header .search kbd{display:none}.ss-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-body{padding:12px 9px}.ss-shell .header .header__actions{gap:3px}.ss-shell .header .search{min-width:64px}.ss-rfq-toolbar input{min-width:0;max-width:100%}}
+
+.ss-shell header.header,.ss-shell header.header .header__inner{background:#345182}
+.ss-rail-foot .ss-language{display:none}
+@media(max-width:840px){.ss-rail-foot .ss-language{display:flex}}

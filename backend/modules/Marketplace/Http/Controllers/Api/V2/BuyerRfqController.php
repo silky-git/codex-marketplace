@@ -2,8 +2,9 @@
 
 namespace Modules\Marketplace\Http\Controllers\Api\V2;
 
-use App\Models\Common\Contact;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Modules\Estimates\Models\Estimate;
 
 class BuyerRfqController
@@ -21,15 +22,16 @@ class BuyerRfqController
 
         // Quotes belong to selling companies. The buyer's verified email connects
         // the appropriate customer contact in each of those companies.
-        $contacts = Contact::withoutGlobalScope('App\Scopes\Company')
-            ->select('id')->where('email', $user->email);
-        $query = Estimate::withoutGlobalScopes()->estimate()->whereNull('deleted_at')
-            ->whereIn('contact_id', $contacts);
+        $contacts = DB::table('contacts')->select('id')
+            ->whereNull('deleted_at')->where('email', $user->email);
+        $query = DB::table('documents')->where('type', Estimate::TYPE)
+            ->whereNull('deleted_at')->whereIn('contact_id', $contacts);
         $today = now()->toDateString();
         $statusSql = "CASE WHEN status = 'draft' AND due_at < ? THEN 'expired' ELSE LOWER(status) END";
         if (!empty($input['search'])) {
             $term = preg_replace('/^RFQ-/i', '', trim($input['search']));
-            $query->where('document_number', 'like', '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term) . '%');
+            $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $term);
+            $query->whereRaw("document_number LIKE ? ESCAPE '!'", ['%' . $escaped . '%']);
         }
         if (!empty($input['status'])) {
             $query->whereRaw($statusSql . ' = ?', [$today, strtolower($input['status'])]);
@@ -38,14 +40,14 @@ class BuyerRfqController
             ->groupBy('bucket')->pluck('amount', 'bucket');
         $rows = $query->select(['id', 'company_id', 'document_number', 'status', 'issued_at', 'due_at', 'created_at', 'updated_at'])
             ->selectRaw($statusSql . ' AS display_status', [$today])
-            ->orderByDesc('updated_at')->orderByDesc('id')->paginate(12);
+            ->orderByDesc('updated_at')->orderByDesc('id')->paginate(12, ['*'], 'page', $input['page'] ?? 1);
         $rows->getCollection()->transform(function ($row) {
             $row->document_number = preg_replace('/^[^-]+-/', 'RFQ-', $row->document_number);
             return $row;
         });
 
-        return response()->json(['success' => true, 'data' => $rows->items(),
+        return (new JsonResponse(['success' => true, 'data' => $rows->items(),
             'meta' => ['total' => $rows->total(), 'page' => $rows->currentPage(), 'per_page' => $rows->perPage()],
-            'counts' => $counts])->header('Cache-Control', 'private, no-store');
+            'counts' => $counts]))->header('Cache-Control', 'private, no-store');
     }
 }

@@ -1,5 +1,17 @@
 export default {
     workspace: {
+        networkOrders: "طلبات الشبكة",
+        loadingOrders: "جارٍ تحميل طلبات الشبكة…",
+        orderError: "تعذر تحميل طلبات الشبكة.",
+        noOrders: "لم تصل ترسيات من الشبكة بعد.",
+        rfqRef: "طلب التسعير",
+        sku: "رمز الصنف",
+        unit: "الوحدة",
+        ordered: "المطلوب",
+        dispatched: "تم شحنه",
+        received: "تم استلامه",
+        released: "المغلق بعجز",
+
         filter: 'تطبيق التصفية',
         rfqError: 'تعذر تحميل طلبات التسعير.',
         viewed: 'تم الاطلاع',

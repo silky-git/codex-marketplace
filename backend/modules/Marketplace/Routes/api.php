@@ -23,8 +23,12 @@ Route::group(['middleware' => ['api-language'], 'prefix' => 'api/marketplace'], 
     Route::get('payments/methods', [\Modules\Marketplace\Http\Controllers\Api\V2\PaymentMethodController::class, 'index']);
 });
 
+// Organization-specific event authentication is verified before the inbox transaction.
+Route::post('api/marketplace/nexus/events/{company}', [\Modules\Marketplace\Http\Controllers\Api\V2\NexusOrderController::class, 'receive'])->whereNumber('company');
+
 // Protected Routes
 Route::api('marketplace', function () {
+    Route::get('nexus/orders', [\Modules\Marketplace\Http\Controllers\Api\V2\NexusOrderController::class, 'index'])->middleware('auth:api');
     Route::post('nexus/launch', \Modules\Marketplace\Http\Controllers\Api\V2\NexusLaunchController::class)->middleware('auth:api');
     Route::get('buyer-rfqs', \Modules\Marketplace\Http\Controllers\Api\V2\BuyerRfqController::class)->middleware('auth:api');
 

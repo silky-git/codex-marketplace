@@ -1,5 +1,17 @@
 export default {
     workspace: {
+        networkOrders: "Network orders",
+        loadingOrders: "Loading network orders…",
+        orderError: "Could not load network orders.",
+        noOrders: "No network awards received yet.",
+        rfqRef: "RFQ",
+        sku: "SKU",
+        unit: "Unit",
+        ordered: "Ordered",
+        dispatched: "Dispatched",
+        received: "Received",
+        released: "Short-closed",
+
         filter: 'Apply filters',
         rfqError: 'Could not load your RFQs.',
         viewed: 'Viewed',

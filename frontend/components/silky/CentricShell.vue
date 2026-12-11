@@ -25,7 +25,7 @@
             </div>
           </div>
         </nav>
-        <div class="ss-rail-foot"><button v-if="signedIn" @click="logout"><i class="icon-long-arrow-left" /> {{ label('signOut') }}</button>
+        <div class="ss-rail-foot"><button class="ss-language" @click="switchLanguage"><i class="icon-globe" />{{ $i18n.locale === 'ar' ? 'English' : 'العربية' }}</button><button v-if="signedIn" @click="logout"><i class="icon-long-arrow-left" /> {{ label('signOut') }}</button>
           <nuxt-link v-else :to="localePath('/pages/login')"><i class="icon-user" /> {{ label('signIn') }}</nuxt-link>
         </div>
       </aside>
@@ -50,7 +50,7 @@ const vendorGroups = [
   group('sell', 'icon-shopping-cart', [['vendorHub','/vendor-hub'],['sales','/vendor-hub/sales-orders'],['quotations','/vendor-hub/quotations'],['invoices','/vendor-hub/invoices'],['credit','/vendor-hub/credit-notes'],['customers','/vendor-hub/customers']]),
   group('operate','icon-truck',[['inventory','/vendor-hub/products'],['warehouses','/vendor-hub/warehouses'],['fulfillment','/vendor-hub/fulfillment'],['purchase','/vendor-hub/purchase-orders'],['bills','/vendor-hub/bills'],['debit','/vendor-hub/debit-notes'],['suppliers','/vendor-hub/vendors']]),
   group('govern','icon-cog',[['settings','/vendor-hub/settings'],['general','/vendor-hub/settings/general'],['tax','/vendor-hub/settings/zatca']]),
-  group('intelligence','icon-star-o',[['nexus','/pages/nexus'],['suggestions','/vendor-hub/ai-suggestions']])
+  group('intelligence','icon-star-o',[['nexus','/pages/nexus'],['networkOrders','/pages/network-orders'],['suggestions','/vendor-hub/ai-suggestions']])
 ];
 
 export default {
@@ -72,7 +72,7 @@ export default {
       if (this.signedIn) routes.push(['rfqs','/pages/rfq'],['orders','/pages/orders'],['messages','/messages'],['addresses','/pages/addresses']);
       if (this.vendorUser) routes.unshift(['vendorHub','/vendor-hub']);
       const groups = [catalog, group('purchasing','icon-shopping-cart',routes)];
-      if (this.signedIn) groups.push(group('intelligence','icon-star-o',[['nexus','/pages/nexus']]));
+      if (this.signedIn) groups.push(group('intelligence','icon-star-o',[['nexus','/pages/nexus'],['networkOrders','/pages/network-orders']]));
       groups.push(group('account','icon-user',this.signedIn ? [['profile','/pages/profile'],['support','/pages/contact']] : [['signIn','/pages/login'],['register','/pages/signup'],['support','/pages/contact']]));
       return groups;
     },
@@ -113,6 +113,11 @@ export default {
     },
     closeMobile() { if (this.mobile) { this.mobile = false; this.$nextTick(() => document.querySelector('.ss-menu-toggle')?.focus()); } },
     keyHandler(e) { if (e.key === 'Escape') this.closeMobile(); },
+    switchLanguage() {
+      const next = this.$i18n.locale === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('lang', next === 'ar' ? 'ar-SA' : 'en-GB');
+      window.location.assign(this.switchLocalePath(next) || this.$route.fullPath);
+    },
     async logout() {
       await this.$store.dispatch('login/logout');
       window.location.assign(this.localePath('/'));

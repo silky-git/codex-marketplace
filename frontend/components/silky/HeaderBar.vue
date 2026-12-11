@@ -573,7 +573,7 @@ export default {
     position: sticky;
     top: 0;
     z-index: 200;
-    background: #29265f;
+    background: #345182;
     color: #fff;
 }
 

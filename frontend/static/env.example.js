@@ -1,7 +1,4 @@
-// static/env.js  (used only in npm run dev)
-// change file name to env.js
+// Copy to env.js for a runtime-configured development build.
 window.__ENV = {
-  VUE_APP_BASE_URL: 'http://erp.silkysystems.com', 
-  BASE_URL: '',
-  NUXT_HOST: '0.0.0.0'
+    VUE_APP_BASE_URL: 'https://marketplace-api.example.invalid'
 };

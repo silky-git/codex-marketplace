@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "org_id": "qa-org",
+    "stream": "rfq-local",
+    "actor": "integration:qa",
+    "at": "2026-01-07T12:30:00.000Z",
+    "type": "order.awarded",
+    "payload": {
+      "order_id": "order-1",
+      "ref": "NX-1",
+      "rfq_id": "rfq-local",
+      "sku": "BOX",
+      "unit": "units",
+      "qty": 10,
+      "price": 450,
+      "destination": "الرياض"
+    },
+    "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+    "digest": "99f88094e356f658c0cc1cc025425ca21a6f9cbdb7bf3e30637a47f01e9d73ec"
+  },
+  {
+    "seq": 2,
+    "org_id": "qa-org",
+    "stream": "rfq-local",
+    "actor": "integration:qa",
+    "at": "2026-01-07T12:30:00.000Z",
+    "type": "order.dispatched",
+    "payload": {
+      "order_id": "order-1",
+      "qty": 6,
+      "evidence": "DS-1"
+    },
+    "previous": "99f88094e356f658c0cc1cc025425ca21a6f9cbdb7bf3e30637a47f01e9d73ec",
+    "digest": "774abbce18183ad183ffaf395c33bc0ce8fe6f8c031f0931a77e24d61660051d"
+  },
+  {
+    "seq": 3,
+    "org_id": "qa-org",
+    "stream": "rfq-local",
+    "actor": "integration:qa",
+    "at": "2026-01-07T12:30:00.000Z",
+    "type": "order.received",
+    "payload": {
+      "order_id": "order-1",
+      "qty": 5,
+      "evidence": "GR-1"
+    },
+    "previous": "774abbce18183ad183ffaf395c33bc0ce8fe6f8c031f0931a77e24d61660051d",
+    "digest": "f85f8d73cb444cc879847fa0cd121cc169a98be560c49eb35cff7f89a67f2b92"
+  },
+  {
+    "seq": 4,
+    "org_id": "qa-org",
+    "stream": "rfq-local",
+    "actor": "integration:qa",
+    "at": "2026-01-07T12:30:00.000Z",
+    "type": "order.short_closed",
+    "payload": {
+      "order_id": "order-1",
+      "qty": 4,
+      "evidence": "SC-1"
+    },
+    "previous": "f85f8d73cb444cc879847fa0cd121cc169a98be560c49eb35cff7f89a67f2b92",
+    "digest": "738bb58ca11ec05e8c4682d422f81acbb5e6dc3491e72849002795e12fad88a7"
+  }
+]

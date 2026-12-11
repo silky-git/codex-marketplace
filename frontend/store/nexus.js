@@ -1,6 +1,10 @@
 import Repository from '~/repositories/repository';
 
 export const actions = {
+  async orders(context,page) {
+    const response = await Repository.get('api/marketplace/nexus/orders',{params:{page}});
+    return response.data;
+  },
   async launch() {
     const response = await Repository.post('api/marketplace/nexus/launch');
     const ticket = response.data.data;
