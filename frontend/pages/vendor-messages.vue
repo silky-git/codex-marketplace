@@ -1,5 +1,6 @@
 <template>
-    <main class="main">
+    <section v-if="!chatEnabled" class="ss-launch"><h1>{{ $t('Messages') }}</h1><p role="status">{{ $t('workspace.chatUnavailable') }}</p></section>
+    <main v-else class="main">
         <nav class="breadcrumb-nav">
             <div class="container">
                 <ol class="breadcrumb">
@@ -203,10 +204,10 @@
     </main>
 </template>
 <script type="module">
-import { initializeApp } from 'firebase/app';
+
 
 import {
-    getFirestore,
+
     onSnapshot,
     collection,
     getDocs,
@@ -221,18 +222,8 @@ import Repository, { baseUrl } from '~/repositories/repository';
 import CurrencySymbol from '~/components/elements/CurrencySymbol.vue';
 
 // Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyA2-qCLQ6cGIQBEvnE_d7oamNMB_1LpAbk",
-  authDomain: "indeal-chat.firebaseapp.com",
-  projectId: "indeal-chat",
-  storageBucket: "indeal-chat.firebasestorage.app",
-  messagingSenderId: "26910721460",
-  appId: "1:26910721460:web:af8bc6b7be87abba275ee1"
-};
+import { chatDatabase as db } from '~/repositories/chat';
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-var db = getFirestore(app);
 
 export default {
     components: {
@@ -242,6 +233,7 @@ export default {
 
     data: function() {
         return {
+            chatEnabled: Boolean(db),
             messages: [],
             chats: [],
             customers: [],
@@ -392,6 +384,7 @@ export default {
     },
 
     async mounted() {
+        if (!db) return;
         await this.initPage();
     }
 };

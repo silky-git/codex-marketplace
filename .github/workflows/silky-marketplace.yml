@@ -1,0 +1,56 @@
+name: Silky marketplace verification
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nexus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run build && npm test && git diff --exit-code -- public
+        working-directory: nexus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'playwright>=1.53,<2' && python -m playwright install --with-deps chromium
+      - run: python nexus/tests/browser_flow.py
+  marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --legacy-peer-deps --no-audit --no-fund
+        working-directory: frontend
+      - name: Generate the production storefront and Vendor Hub
+        working-directory: frontend
+        run: |
+          echo VUE_APP_BASE_URL=http://127.0.0.1:8599 > .env
+          npm run generate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'playwright>=1.53,<2' && python -m playwright install --with-deps chromium
+      - run: python tests/marketplace_ui.py
+  laravel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: bcmath, curl, dom, gd, intl, mbstring, pdo_mysql, pdo_sqlite, redis, xml, zip
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-interaction --no-scripts
+        working-directory: backend
+      - name: Verify the marketplace controllers against SQLite and the Nexus HTTP contract
+        working-directory: backend
+        run: vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Marketplace

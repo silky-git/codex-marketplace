@@ -1,98 +1,12 @@
 <template>
     <main class="page">
         <div class="container-index">
-            <!-- banner -->
-            <section class="intro-slider-container mb-3">
-                <div class="intro-slider swiper-carousel swiper-1">
-                    <div v-swiper:swiper1="carouselSetting1">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div
-                                    class="intro-slide swiper-lazy"
-                                    :data-background="
-                                        '/images/home/sliders/image-1.png'
-                                    "
-                                    :style="{
-                                        backgroundImage:
-                                            'url(/images/home/sliders/image-1.png)'
-                                    }"
-                                ></div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div
-                                    class="intro-slide swiper-lazy"
-                                    :data-background="
-                                        '/images/home/sliders/image-2.png'
-                                    "
-                                    :style="{
-                                        backgroundImage:
-                                            'url(/images/home/sliders/image-2.png)'
-                                    }"
-                                ></div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div
-                                    class="intro-slide swiper-lazy"
-                                    :data-background="
-                                        '/images/home/sliders/new-image-3.png'
-                                    "
-                                    :style="{
-                                        backgroundImage:
-                                            'url(/images/home/sliders/new-image-3.png)'
-                                    }"
-                                ></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="intro-overlay"></div>
-
-                    <!-- Fixed Content -->
-                    <div class="intro-fixed-content">
-                        <div class="intro-text-block">
-                            <h1 class="intro-title">
-                                {{ $t('heroTitleA') }}<br />
-                                <span class="intro-highlight">{{
-                                    $t('heroTitleB')
-                                }}</span>
-                            </h1>
-                            <h3 class="intro-subtitle">{{ $t('heroSub') }}</h3>
-                            <div class="intro-buttons">
-                                <nuxt-link
-                                    class="btn btn-primary-slide"
-                                    to="/pages/shop"
-                                    >{{ $t('exploreProduct') }}</nuxt-link
-                                >
-                                <nuxt-link
-                                    class="btn btn-secondary-slide"
-                                    to="/pages/vendors"
-                                    >{{ $t('browseVendors') }}</nuxt-link
-                                >
-                            </div>
-                            <!-- <div class="chips-wrapper">
-                <button class="chip" :class="{active:!activeCat}" @click="activeCat=null">{{ $t('category') }}: All</button>
-                <button v-for="c in categories" :key="c.id"
-                  class="chip" :class="{active:activeCat===c.id}"
-                  @click="activeCat=c.id">
-                  {{ c.name }}
-                </button>
-              </div> -->
-                        </div>
-                    </div>
-
-                    <!-- Navigation Controls -->
-                    <div class="swiper-nav nav-rounded">
-                        <div class="swiper-prev">
-                            <i class="icon-angle-left"></i>
-                        </div>
-                        <div class="swiper-next">
-                            <i class="icon-angle-right"></i>
-                        </div>
-                    </div>
-                    <div class="swiper-dots swiper-dots-inner"></div>
+            <section class="ss-welcome">
+                <div><p class="ss-kicker">Silky Systems</p><h1>{{ $t('workspace.market') }}</h1><p>{{ $t('workspace.shopIntro') }}</p>
+                  <div class="ss-welcome-actions"><nuxt-link class="ss-primary" :to="localePath('/pages/shop')">{{ $t('workspace.browse') }}</nuxt-link><nuxt-link class="ss-secondary" :to="localePath('/pages/vendors')">{{ $t('browseVendors') }}</nuxt-link></div>
                 </div>
+                <div class="ss-welcome-links"><nuxt-link :to="localePath('/pages/categories')"><i class="icon-list" />{{ $t('workspace.categories') }}</nuxt-link><nuxt-link :to="localePath('/pages/made-in-saudi')"><i class="icon-star-o" />{{ $t('workspace.local') }}</nuxt-link><nuxt-link :to="localePath('/pages/nexus')"><i class="icon-exchange" />{{ $t('workspace.nexus') }}</nuxt-link></div>
             </section>
-
             <!-- Featured Categories Section -->
             <section class="featured-categories-section">
                 <h2 class="featured-categories-title">

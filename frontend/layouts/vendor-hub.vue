@@ -1,117 +1,16 @@
-<template>
-    <div
-        class="vh-app"
-        :dir="$dir()"
-        :class="[$i18n.locale === 'ar' ? 'vh-rtl arabic-font' : 'english-font']"
-    >
-        <HeaderBar />
-
-        <!-- Mobile-only sub-bar: sidebar toggle -->
-        <div class="vh-mobile-bar">
-            <button
-                class="vh-mobile-toggle"
-                :aria-label="$t('hub.toggleSidebar')"
-                @click="sidebarOpen = !sidebarOpen"
-            >
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke-width="1.8"
-                    stroke="currentColor"
-                >
-                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
-                </svg>
-            </button>
-            <span class="vh-mobile-label">{{ $t('hub.dashboardTitle') }}</span>
-        </div>
-
-        <div class="vh-layout">
-            <VhSidebar
-                :sidebar-open="sidebarOpen"
-                @navigate="sidebarOpen = false"
-            />
-            <main class="vh-main">
-                <nuxt />
-            </main>
-        </div>
-
-        <!-- Mobile overlay -->
-        <transition name="vh-fade">
-            <div
-                v-if="sidebarOpen"
-                class="vh-overlay"
-                aria-hidden="true"
-                @click="sidebarOpen = false"
-            ></div>
-        </transition>
-    </div>
-</template>
-
+<template><CentricShell vendor class="vh-app" :class="{'vh-rtl':$i18n.locale==='ar'}"><div class="ss-vendor-content"><nuxt /></div></CentricShell></template>
 <script>
-import { mapGetters, mapActions } from 'vuex';
-import HeaderBar from '~/components/silky/HeaderBar.vue';
-import VhSidebar from '~/components/vendor-hub/VhSidebar.vue';
-
+import CentricShell from '~/components/silky/CentricShell.vue';
 export default {
-    name: 'VendorHubLayout',
-    middleware: ['route', 'locale-sync', 'vendor-auth'],
-    components: { HeaderBar, VhSidebar },
-    data() {
-        return {
-            sidebarOpen: false,
-            profileLoaded: false
-        };
-    },
-    computed: {
-        ...mapGetters('home', ['getProfile']),
-        userId() {
-            if (process.client) {
-                return localStorage.getItem('userID');
-            }
-            return null;
-        },
-        isVendor() {
-            if (process.client) {
-                return localStorage.getItem('companyType') === 'vendor';
-            }
-            return false;
-        }
-    },
-    created() {
-        // Fetch vendor profile data when layout is created
-        console.log('🏗️ VendorHub Layout created, userId:', this.userId);
-        if (this.userId && !this.profileLoaded) {
-            console.log('📡 Fetching vendor profile...');
-            this.fetchProfile(this.userId)
-                .then(() => {
-                    this.profileLoaded = true;
-                    console.log('✅ Profile loaded:', this.getProfile);
-                    console.log('🏢 Company ID:', this.getProfile?.company?.id);
-                })
-                .catch(error => {
-                    console.error('❌ Error fetching vendor profile:', error);
-                });
-        } else {
-            console.warn('⚠️ No userId or profile already loaded');
-        }
-    },
-    mounted() {
-        // Add body class so we can scope overflow-x:clip to this layout only
-        if (process.client) {
-            document.body.classList.add('vh-body');
-        }
-    },
-    beforeDestroy() {
-        if (process.client) {
-            document.body.classList.remove('vh-body');
-        }
-    },
-    methods: {
-        ...mapActions('home', ['fetchProfile'])
-    }
+  components: { CentricShell }, middleware: ['route','locale-sync','vendor-auth'],
+  mounted() {
+    document.body.classList.add('vh-body');
+    const id = localStorage.getItem('userID');
+    if (id) this.$store.dispatch('home/fetchProfile',id);
+  },
+  beforeDestroy() { document.body.classList.remove('vh-body'); }
 };
 </script>
-
 <style>
 /* ============================================================
    VendorHub Dashboard — Global Styles (all prefixed with vh-)

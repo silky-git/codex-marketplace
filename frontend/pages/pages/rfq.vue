@@ -6,11 +6,21 @@
                 {{ $t('loadingRfqs') || 'Loading RFQs...' }}
             </p> -->
         </div>
-        <div v-else class="container-index">
+        <div v-else class="ss-rfq-panel">
             <h1 class="page__title">{{ $t('rfqTitle') }}</h1>
             <p class="page__sub">{{ $t('rfqSub') }}</p>
 
-            <div class="table-wrapper">
+            <div v-if="error" role="alert">{{ $t('workspace.rfqError') }} <button class="ss-secondary" @click="loadRFQs">{{ $t('workspace.retry') }}</button></div>
+            <section v-else class="ss-kpis" :aria-label="$t('rfqTitle')">
+                <div v-for="metric in metrics" :key="metric[0]" class="ss-kpi"><small>{{ $t('workspace.' + metric[0]) }}</small><strong>{{ metric[1] }}</strong></div>
+            </section>
+            <form class="ss-rfq-toolbar" @submit.prevent="applyFilters">
+                <input type="search" v-model.trim="queryText" :aria-label="$t('workspace.search')" :placeholder="$t('workspace.search')" maxlength="100">
+                <select v-model="statusFilter" :aria-label="$t('rfqStatus')" @change="applyFilters"><option value="">{{ $t('workspace.status') }}</option><option v-for="st in statuses" :key="st" :value="st">{{ statusLabel(st) }}</option></select>
+                <button class="ss-secondary" type="submit">{{ $t('workspace.filter') }}</button>
+                <nuxt-link class="ss-primary" :to="localePath('/pages/nexus')">{{ $t('workspace.newRfq') }}</nuxt-link>
+            </form>
+            <div v-if="!error" class="table-wrapper">
                 <table class="rfq-table">
                     <thead>
                         <tr>
@@ -23,6 +33,7 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <tr v-if="!rfqs.length"><td colspan="6">{{ $t('workspace.noMatches') }}</td></tr>
                         <tr v-for="rfq in rfqs" :key="rfq.id">
                             <td class="rfq-number">
                                 <strong>{{ rfq.number }}</strong>
@@ -35,7 +46,7 @@
                                         rfq.status.toLowerCase()
                                     ]"
                                 >
-                                    {{ rfq.status }}
+                                    {{ statusLabel(rfq.status.toLowerCase()) }}
                                 </span>
                             </td>
                             <td class="center">{{ rfq.lastUpdate }}</td>
@@ -50,13 +61,6 @@
                             </td>
                             <td class="center">
                                 <button
-                                    v-if="rfq.status === 'Pending'"
-                                    class="btn-link"
-                                >
-                                    {{ $t('rfqFollowUp') }}
-                                </button>
-                                <button
-                                    v-else
                                     class="btn-link btn-primary"
                                     @click="openQuote(rfq.id, rfq.number)"
                                     :disabled="loadingQuoteId === rfq.id"
@@ -105,7 +109,9 @@ export default {
     },
     data() {
         return {
-            perPage: 12,
+            perPage: 12, rows: [], counts: {}, error:false, requestVersion:0,
+            queryText: this.$route.query.search || '', statusFilter: this.$route.query.status || '',
+            statuses: ['draft','sent','viewed','approved','refused','invoiced','expired'],
             totalCount: 0,
             loadingQuoteId: null,
             acceptingRfqId: null,
@@ -114,24 +120,20 @@ export default {
     },
     computed: {
         ...mapGetters(['getRFQsList', 'getVendorsList', 'getRFQsMeta']),
+        metrics() {
+            return [['allRequests',this.totalCount], ...['draft','sent','approved','expired'].map(k => [k,Number(this.counts[k] || 0)])];
+        },
         rfqs() {
             // Map API data to component format
-            const mappedRFQs = this.getRFQsList.map(rfq => {
+            const mappedRFQs = this.rows.map(rfq => {
                 // Find vendor by company_id
                 const vendor = this.getVendorsList.find(
                     v => v.id === rfq.company_id
                 );
 
                 // Only override status to 'Expired' for draft RFQs past their due date
-                const isPastDue =
-                    rfq.due_at && new Date(rfq.due_at) < new Date();
-                const isDraft =
-                    (rfq.status || '').toLowerCase() === 'draft';
-                const isExpired = isPastDue && isDraft;
-                const status = isExpired
-                    ? 'Expired'
-                    : rfq.status || 'Pending';
-
+                const status = rfq.display_status || rfq.status || 'draft';
+                const isExpired = status === 'expired';
                 return {
                     id: rfq.id,
                     number: rfq.document_number,
@@ -162,16 +164,13 @@ export default {
                 return dateB - dateA;
             });
 
-            // Update totalCount from meta
-            if (this.getRFQsMeta && this.getRFQsMeta.total) {
-                this.totalCount = this.getRFQsMeta.total;
-            }
-
             return sorted;
         }
     },
     watch: {
         $route() {
+            this.queryText = this.$route.query.search || '';
+            this.statusFilter = this.$route.query.status || '';
             this.loadRFQs();
         }
     },
@@ -179,27 +178,35 @@ export default {
         this.loadRFQs();
     },
     methods: {
+        statusLabel(status) {
+            const key = 'workspace.' + status;
+            return this.$te(key) ? this.$t(key) : status;
+        },
+        applyFilters() {
+            const query = {};
+            if (this.queryText) query.search = this.queryText;
+            if (this.statusFilter) query.status = this.statusFilter;
+            if (this.queryText === (this.$route.query.search || '') && this.statusFilter === (this.$route.query.status || '') && !this.$route.query.page) return;
+            this.$router.push({ path:this.$route.path, query });
+        },
         async loadRFQs() {
+            const version = ++this.requestVersion;
+            this.isLoading = true; this.error = false;
             try {
-                this.isLoading = true;
-                // Fetch vendors first, then RFQs
-                await this.$store.dispatch('fetchVendorsList');
-
-                const page = this.$route.query.page
-                    ? parseInt(this.$route.query.page)
-                    : 1;
-
-                await this.$store.dispatch('fetchRFQsList', {
-                    perPage: this.perPage,
-                    page: page
-                });
+                const [result] = await Promise.all([
+                    this.$store.dispatch('fetchBuyerRFQs',{ page:Number(this.$route.query.page) || 1, search:this.queryText, status:this.statusFilter }),
+                    this.$store.dispatch('fetchVendorsList')
+                ]);
+                if (version !== this.requestVersion) return;
+                this.rows = result.data; this.totalCount = result.meta.total; this.counts = result.counts;
             } catch (error) {
-                console.error('Error loading RFQs:', error);
+                if (version === this.requestVersion) { this.error = true; this.rows = []; this.totalCount = 0; }
             } finally {
-                this.isLoading = false;
+                if (version === this.requestVersion) this.isLoading = false;
             }
         },
         formatDate(dateString) {
+            if (!dateString || Number.isNaN(Date.parse(dateString))) return "·";
             const date = new Date(dateString);
             return new Intl.DateTimeFormat(
                 this.$i18n.locale === 'ar' ? 'ar-SA' : 'en-US',

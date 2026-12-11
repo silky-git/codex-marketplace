@@ -22,6 +22,10 @@ const mutations = {
 };
 
 const actions = {
+    async fetchBuyerRFQs(context, params) {
+        const response = await Repository.get('api/marketplace/buyer-rfqs', { params });
+        return response.data;
+    },
     fetchRFQsList({ commit }, params = {}) {
         const queryParams = {
             per_page: params.perPage || 12,
@@ -63,7 +67,7 @@ const actions = {
             })
             .catch(error => {
                 console.error(`❌ RFQ Details API Error (ID: ${id}):`, error);
-                return { error: JSON.stringify(error) };
+                throw error;
             });
     },
     fetchVendorsList({ commit }) {

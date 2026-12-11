@@ -3,11 +3,11 @@
         <div class="loginCard">
             <div class="loginHead">
                 <img
-                    src="/images/logo-indeal.png"
-                    alt="Indeal Logo"
+                    src="/silky/silky-dark.png"
+                    alt="Silky Logo"
                     style="width: 120px; height: auto; margin-bottom: 8px;"
                 />
-                <h1>{{ $t('register.header') || 'Indeal Marketplace' }}</h1>
+                <h1>{{ $t('register.header') || 'Silky Marketplace' }}</h1>
                 <p>{{ $t('register.subtitle') || 'Create your account' }}</p>
             </div>
 

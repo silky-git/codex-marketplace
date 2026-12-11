@@ -1,7 +1,7 @@
 export default {
     head: {
-        titleTemplate: 'Indeal - Marketplace',
-        title: 'Indeal - Marketplace',
+        titleTemplate: 'Silky Marketplace',
+        title: 'Silky Marketplace',
         meta: [
             { charset: 'utf-8' },
             {
@@ -11,27 +11,27 @@ export default {
             {
                 hid: 'description',
                 name: 'description',
-                content: 'Indeal - Marketplace'
+                content: 'Silky Marketplace'
             },
             {
                 name: 'author',
-                content: 'd-themes'
+                content: 'Silky Systems'
             },
             {
                 name: 'keywords',
-                content: 'Indeal - Marketplace'
+                content: 'Silky Marketplace'
             },
             {
                 name: 'app-mobile-web-app-title',
-                content: 'Indeal'
+                content: 'Silky Marketplace'
             },
             {
                 name: 'application-name',
-                content: 'Indeal - Marketplace'
+                content: 'Silky Marketplace'
             },
             {
                 name: 'msapplication-TileColor',
-                content: '#cc9966'
+                content: '#021DA5'
             },
             {
                 name: 'msapplication-config',
@@ -64,22 +64,22 @@ export default {
                 rel: 'icon',
                 // type: 'image/png',
                 sizes: '32x32',
-                href: './images/icons/favicon.ico'
+                href: '/silky/mark.png'
             },
             {
                 rel: 'icon',
                 // type: 'image/png',
                 sizes: '16x16',
-                href: './images/icons/favicon.ico'
+                href: '/silky/mark.png'
             },
             {
                 rel: 'shortcut icon',
-                href: './images/icons/favicon.ico'
+                href: '/silky/mark.png'
             },
             {
                 rel: 'apple-touch-icon',
                 sizes: '180x180',
-                href: './images/icons/favicon.ico'
+                href: '/silky/mark.png'
             },
             {
                 rel: 'manifest',
@@ -104,7 +104,8 @@ export default {
         '~/static/css/fonts-molla.min.css',
         '~/static/css/bootstrap.min.css',
         '~/assets/scss/style.scss',
-        '~/assets/scss/rtl-modal-fix.scss'
+        '~/assets/scss/rtl-modal-fix.scss',
+        '~/assets/scss/centric.css'
     ],
 
     plugins: [

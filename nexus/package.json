@@ -1,0 +1,17 @@
+{
+  "name": "silky-nexus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-enterprise sourcing, execution and economic proof for Silky Systems",
+  "engines": { "node": ">=24.13.0 <25" },
+  "scripts": {
+    "start": "node bin/start.mjs",
+    "demo": "node bin/demo.mjs",
+    "build": "node ui/build.mjs && node bin/openapi.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "manage": "node bin/manage.mjs",
+    "verify-proof": "node bin/verify-proof.mjs"
+  }
+}
+

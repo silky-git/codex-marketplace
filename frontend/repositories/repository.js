@@ -1,12 +1,12 @@
 import axios from 'axios';
 // import store from '../store'
-const loginBaseURL = process.env.VUE_APP_BASE_URL;
+const runtime = typeof window !== 'undefined' ? window.__ENV || {} : {};
+const loginBaseURL = (runtime.VUE_APP_BASE_URL || runtime.BASE_URL ||
+    process.env.VUE_APP_BASE_URL || 'https://erp.silkysystems.com').replace(/\/+$/, '');
 
 const companyID = localStorage.getItem('companyID');
 
-const baseDomain = process.env.VUE_APP_BASE_URL
-    ? process.env.VUE_APP_BASE_URL + '/' + companyID
-    : 'https://erp.silkysystems.com';
+const baseDomain = companyID && companyID !== 'undefined' ? loginBaseURL + '/' + companyID : loginBaseURL;
 export const customHeaders = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -19,12 +19,10 @@ export const customHeaders = {
 export const baseUrl = `${baseDomain}`;
 export const baseLogin = `${loginBaseURL}`;
 // Public API base URL (without companyID) - for marketplace browsing without login
-export const publicApiUrl =
-    process.env.VUE_APP_BASE_URL || 'https://erp.silkysystems.com';
+export const publicApiUrl = loginBaseURL;
 
 const repository = axios.create({
-    baseUrl,
-    baseLogin,
+    baseURL: baseUrl,
     headers: customHeaders
 });
 
@@ -41,9 +39,7 @@ repository.interceptors.request.use(config => {
         // Update baseURL dynamically with current companyID
         const currentCompanyID = localStorage.getItem('companyID');
         if (currentCompanyID && currentCompanyID !== 'undefined') {
-            const baseDomain =
-                process.env.VUE_APP_BASE_URL || 'https://erp.silkysystems.com';
-            config.baseURL = `${baseDomain}/${currentCompanyID}`;
+            config.baseURL = `${loginBaseURL}/${currentCompanyID}`;
         }
     } catch (error) {
         // Silent fail

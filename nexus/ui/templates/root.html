@@ -1,0 +1,37 @@
+<main v-if="s.boot" class="boot"><img src="/assets/mark.png" width="50" height="50" alt="Silky Systems"><p>Silky Nexus</p></main>
+<auth-page v-else-if="!s.me"></auth-page>
+<div v-else class="shell">
+  <a class="skip" href="#workspace" @click.prevent="$refs.workspace.focus()">{{t('Skip to workspace','انتقل إلى مساحة العمل')}}</a>
+  <button v-if="s.menu" class="nav-scrim" @click="s.menu=false" :aria-label="t('Close menu','إغلاق القائمة')"></button>
+    <header class="topbar"><div class="crumb"><a class="top-logo" href="#/overview"><img src="/assets/silky-systems.png" alt="Silky Systems"></a><button class="icon-btn hamburger" @click="s.menu=true" :aria-label="t('Open menu','فتح القائمة')"><n-icon name="menu"></n-icon></button><span>Silky Nexus</span><span class="slash">/</span><b>{{title(s.view)}}</b></div>
+      <div class="top-actions"><button class="icon-btn" @click="refresh" :disabled="s.busy||s.loading" :aria-label="t('Refresh data','تحديث البيانات')"><n-icon name="refresh" :size="16"></n-icon></button><button class="lang" @click="setLang"><n-icon name="globe" :size="16"></n-icon>{{s.lang==='ar'?'English':'العربية'}}</button><span class="avatar">{{s.me.org_name.slice(0,1)}}</span></div>
+    </header>
+  <aside :class="['side',{shown:s.menu}]">
+
+    <div class="product"><img width="32" height="32" src="/assets/mark.png" alt=""><div><b>{{bilingual(s.me,'org_name')}}</b><small>Silky Nexus</small></div></div>
+    <nav :aria-label="t('Main navigation','التنقل الرئيسي')">
+      <details v-for="group in navGroups" :key="group.id" open><summary>{{group.name}}</summary>
+        <a v-for="i in group.items" :key="i.id" :href="'#/'+i.id" :class="{active:s.view===i.id||(i.id==='requests'&&['request','new'].includes(s.view))||(i.id==='network'&&s.view==='cap')}" :aria-current="s.view===i.id?'page':null"><n-icon :name="i.icon" :size="15"></n-icon>{{i.name}}</a>
+      </details></nav>
+    <div class="side-foot">
+      <label v-if="s.env.demo" class="sample-select"><span>{{t('Sample workspace','مساحة عمل تجريبية')}}</span><select :value="s.demoRole" @change="switchDemo($event.target.value)" :disabled="s.busy"><option value="merchant">{{t('Madar · Merchant','مدار · تاجر')}}</option><option value="vendor">{{t('Najd · Vendor','نجد · مورد')}}</option><option value="alternate">{{t('Gulf · Vendor','الخليج · مورد')}}</option><option value="manufacturer">{{t('Hijaz · Vendor','الحجاز · مورد')}}</option></select></label>
+      <button class="signout" @click="logout" :disabled="s.busy"><n-icon name="exit"></n-icon>{{t('Sign out','تسجيل الخروج')}}</button>
+    </div>
+  </aside>
+  <div class="main-col">
+
+    <main id="workspace" ref="workspace" tabindex="-1" class="workspace">
+      <div v-if="s.alert&&!s.modal" role="alert" class="flash error"><n-icon name="alert"></n-icon>{{s.alert}}<button class="icon-btn" @click="s.alert=''">×</button></div>
+      <div v-if="s.notice" role="status" class="flash"><n-icon name="check"></n-icon>{{s.notice}}<button class="icon-btn" @click="s.notice=''">×</button></div>
+      <overview-page v-if="s.view==='overview'&&s.summary"></overview-page>
+      <network-page v-else-if="s.view==='network'"></network-page>
+      <requests-page v-else-if="s.view==='requests'||s.view==='fulfillment'"></requests-page>
+      <insights-page v-else-if="s.view==='intelligence'&&s.intel"></insights-page>
+      <forms-page v-else-if="s.view==='new'||s.view==='cap'"></forms-page>
+      <detail-page v-else-if="s.view==='request'&&s.detail"></detail-page>
+      <div v-else-if="!s.alert" class="empty" role="status">{{t('Loading workspace…','جارٍ تحميل مساحة العمل…')}}</div>
+    </main>
+  </div>
+  <action-dialog v-if="s.modal"></action-dialog>
+</div>
+

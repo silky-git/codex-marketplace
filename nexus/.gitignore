@@ -1,0 +1,12 @@
+node_modules/
+var/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.log
+*.pem
+__pycache__/
+qa-output/
+playwright-report/
+
